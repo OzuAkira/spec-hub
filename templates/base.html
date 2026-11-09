@@ -1,0 +1,29 @@
+{{ define "base" }}
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ .Title }}</title>
+    <!-- CSSの読み込み -->
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+    <aside id="sidebar">
+        <h2>メニュー</h2>
+        <ul>
+            <li><a href="/" style="color: white;">ホーム</a></li>
+        </ul>
+    </aside>
+
+    <main id="main-content">
+        <button class="toggle-btn" onclick="toggleSidebar()">☰ サイドバー切替</button>
+
+        {{ block "content" . }}{{ end }}
+    </main>
+
+    <!-- JSの読み込み -->
+    <script src="/static/js/sidebar.js"></script>
+</body>
+</html>
+{{ end }}

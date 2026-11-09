@@ -1,0 +1,32 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { display: flex; height: 100vh; font-family: sans-serif; }
+
+/* サイドバー */
+#sidebar {
+    width: 250px;
+    background-color: #333;
+    color: #fff;
+    padding: 20px;
+    transition: all 0.3s ease;
+}
+#sidebar.closed {
+    margin-left: -250px;
+}
+
+/* メインコンテンツ */
+#main-content {
+    flex: 1;
+    padding: 20px;
+    background-color: #f4f4f9;
+}
+
+/* トグルボタン */
+.toggle-btn {
+    padding: 8px 12px;
+    cursor: pointer;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    margin-bottom: 20px;
+}

@@ -1,20 +1,27 @@
 package main
 
 import (
-    "github.com/gin-gonic/gin"
+	"net/http"
+
+	"github.com/gin-gonic/gin"
 )
 
 func main() {
-    // Ginのデフォルトのルーターを作成
-    r := gin.Default()
+	r := gin.Default()
 
-    // "/ping" というURLにアクセスされたときの処理を定義
-    r.GET("/ping", func(c *gin.Context) {
-        c.JSON(200, gin.H{
-            "message": "pong",
-        })
-    })
+	// ★ 重要: 静的ファイル配信の設定
+	// 第1引数: URL上のパス (/static/...)
+	// 第2引数: 実際のフォルダパス (./static)
+	r.Static("/static", "./static")
 
-    // サーバーを起動 (デフォルトは http://localhost:8080)
-    r.Run() 
+	// HTMLテンプレートの読み込み
+	r.LoadHTMLFiles("templates/base.html", "templates/index.html")
+
+	r.GET("/", func(c *gin.Context) {
+		c.HTML(http.StatusOK, "index.html", gin.H{
+			"Title": "トップページ",
+		})
+	})
+
+	r.Run(":8080")
 }

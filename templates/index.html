@@ -1,0 +1,12 @@
+{{ template "base" . }}
+
+{{ define "content" }}
+    <h1>掲示板へようこそ！</h1>
+    <p>ここはトップページの固有コンテンツです。</p>
+
+    <!-- 投稿フォームなど -->
+    <form action="/post" method="POST" style="margin-top: 20px;">
+        <input type="text" name="message" placeholder="メッセージを入力">
+        <button type="submit">送信</button>
+    </form>
+{{ end }}
