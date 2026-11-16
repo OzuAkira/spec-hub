@@ -2,8 +2,9 @@ package main
 
 import (
 	"net/http"
-
 	"github.com/gin-gonic/gin"
+
+	"spec_hub/routes"
 )
 
 func main() {
@@ -15,7 +16,7 @@ func main() {
 	r.Static("/static", "./static")
 
 	// HTMLテンプレートの読み込み
-	r.LoadHTMLFiles("templates/base.html", "templates/index.html")
+	r.LoadHTMLGlob("templates/*.html")
 
 	r.GET("/", func(c *gin.Context) {
 		c.HTML(http.StatusOK, "index.html", gin.H{
@@ -23,5 +24,9 @@ func main() {
 		})
 	})
 
+	routes.SetupRouterDissidia(r)
+
 	r.Run(":8080")
 }
+
+
