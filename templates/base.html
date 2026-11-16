@@ -10,14 +10,16 @@
 <body>
 
     <aside id="sidebar">
-        <h2>メニュー</h2>
-        <ul>
-            <li><a href="/" style="color: white;">ホーム</a></li>
-        </ul>
+        <button class="toggle-btn" onclick="toggleSidebar()">☰ サイドバー切替</button>
+        <div id="sidebar-content">    
+            <h2>メニュー</h2>
+            <ul>
+                <li><a href="/" style="color: white;">ホーム</a></li>
+            </ul>
+        </div>
     </aside>
 
     <main id="main-content">
-        <button class="toggle-btn" onclick="toggleSidebar()">☰ サイドバー切替</button>
 
         {{ block "content" . }}{{ end }}
     </main>
