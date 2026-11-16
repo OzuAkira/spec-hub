@@ -17,6 +17,7 @@ body { display: flex; height: 100vh; font-family: sans-serif; }
     align-items: left;
     margin-left: -25%;
 }
+
 #sidebar.closed {
     width: 50px;
     background-color: #333;

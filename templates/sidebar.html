@@ -1,31 +1,18 @@
-{{ define "base" }}
-<!DOCTYPE html>
-<html lang="ja">
-<head>
-    <meta charset="UTF-8">
-    <title>{{ .Title }}</title>
-    <!-- CSSの読み込み -->
-    <link rel="stylesheet" href="/static/css/sidebar.css">
-</head>
-<body>
+{{ define "sidebarComponent" }}
+<aside id="sidebar">
+    <button class="toggle-btn" onclick="toggleSidebar()">☰</button>
+    <div id="sidebar-content">    
+        <h2>メニュー</h2>
+        <ul>
+            {{ range .MenuItems }}
+            <li><a href="{{ .URL }}" style="color: white;">{{ .Name }}</a></li>
+            {{ end }}
+        </ul>
+    </div>
+</aside>
+{{ end }}
 
-    <aside id="sidebar">
-        <button class="toggle-btn" onclick="toggleSidebar()">☰ サイドバー切替</button>
-        <div id="sidebar-content">    
-            <h2>メニュー</h2>
-            <ul>
-                <li><a href="/" style="color: white;">ホーム</a></li>
-            </ul>
-        </div>
-    </aside>
-
-    <main id="main-content">
-
-        {{ block "content" . }}{{ end }}
-    </main>
-
-    <!-- JSの読み込み -->
-    <script src="/static/js/sidebar.js"></script>
-</body>
-</html>
+{{ define "sidebarStatics"}}
+<link rel="stylesheet" href="/static/css/sidebar.css">
+<script src="/static/js/sidebar.js"></script>
 {{ end }}
