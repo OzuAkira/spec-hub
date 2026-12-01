@@ -33,20 +33,6 @@ func SetupRouterDissidia(r *gin.Engine) {
 			})
 		})
 
-		system := dissidia.Group("/system")
-		{
-			//ルート
-			system.GET("/", func(c *gin.Context){
-				c.HTML(http.StatusOK, "top.html", gin.H{
-					"Title": "dissidia",
-					"MenuItems": model.GetSidebarItems(),
-				})
-			})
-
-			registerRoutes(system, []model.RouteConfig{
-				{Path: "/scene-transition-and-di", Title: "シーン遷移・DI"},
-				{Path: "/master-data", Title: "マスターデータ"},
-			})
-		}
+		
 	}
 }

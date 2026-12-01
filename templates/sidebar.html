@@ -5,7 +5,7 @@
         <h2>メニュー</h2>
         <ul>
             {{ range .MenuItems }}
-            <li><a href="{{ .URL }}" style="color: white;">{{ .Name }}</a></li>
+            <li><a href="{{ .Path }}" style="color: white;">{{ .Title }}</a></li>
             {{ end }}
         </ul>
     </div>

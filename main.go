@@ -1,13 +1,31 @@
 package main
 
 import (
+	"fmt"
 	"net/http"
+
 	"github.com/gin-gonic/gin"
 
+	"spec_hub/db"
 	"spec_hub/routes"
+
+	"github.com/glebarez/sqlite"
+	"gorm.io/gorm"
 )
 
 func main() {
+
+	gormdb, err := gorm.Open(sqlite.Open("db.test"), &gorm.Config{})
+	if err != nil {
+		panic(fmt.Errorf("データベースへの接続に失敗しました: %w", err))
+	}
+
+	gormdb.AutoMigrate(&db.Route{})
+
+	if err := db.Seed(gormdb); err != nil {
+		panic(err)
+	}
+
 	r := gin.Default()
 
 	// ★ 重要: 静的ファイル配信の設定
@@ -28,5 +46,3 @@ func main() {
 
 	r.Run(":8080")
 }
-
-
