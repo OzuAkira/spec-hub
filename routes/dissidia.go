@@ -2,37 +2,26 @@ package routes
 
 import (
 	"net/http"
-	"github.com/gin-gonic/gin"
+	"spec_hub/db"
 
-	"spec_hub/routes/model"
+	"github.com/gin-gonic/gin"
 )
 
-func registerRoutes(group *gin.RouterGroup, routeConfigs []model.RouteConfig){
+func SetupRouterDissidia(r *gin.Engine) {
+	var routeConfigs []db.RouteConfig
+	err := db.RouteDB.Find(&routeConfigs).Error
+	if err != nil {
+		return
+	}
 
 	for _, routeConfig := range routeConfigs {
 		rcfg := routeConfig
 
-		group.GET(rcfg.Path, func(c *gin.Context){
+		r.GET(rcfg.Path, func(c *gin.Context) {
 			c.HTML(http.StatusOK, "page.html", gin.H{
-				"Title": rcfg.Title,
-				"MenuItems": model.GetSidebarItems(),
+				"Title":     rcfg.Title,
+				"MenuItems": db.GetSibebarElement(db.Dissidia),
 			})
 		})
-	}
-}
-
-func SetupRouterDissidia(r *gin.Engine) {
-
-
-	dissidia := r.Group("/dissidia")
-	{
-		dissidia.GET("/", func(c *gin.Context){
-			c.HTML(http.StatusOK, "top.html", gin.H{
-				"Title": "dissidia",
-				"MenuItems": model.GetSidebarItems(),
-			})
-		})
-
-		
 	}
 }

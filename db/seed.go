@@ -1,57 +1,157 @@
 package db
 
-import (
-	"encoding/csv"
-	"os"
-	"path"
+func GetRouteConfigs(key SeedKey) []RouteConfig {
+	var ans []RouteConfig
 
-	"gorm.io/gorm"
-	//"strings"
-)
+	switch key {
 
-type Route struct {
-	ID        uint `gorm:"primaryKey"`
-	Name      string
-	URL       string `gorm:"unique"`
-	ParentURL string
-}
+	case Dissidia:
+		ans = []RouteConfig{
+			{Path: "/system", Title: "system"},
+			{Path: "/system/battle", Title: "Battle"},
+			{Path: "/system/battle/ability-execution", Title: "アビリティ実行"},
+			{Path: "/system/battle/ability-execution/cover-and-counterattack", Title: "かばう・反撃"},
+			{Path: "/system/battle/ability-execution/damage-calculation", Title: "ダメージ計算"},
+			{Path: "/system/battle/ability-execution/animations-and-effects", Title: "モーションと演出"},
+			{Path: "/system/battle/ability-execution/attack-count-and-additional-effects", Title: "攻撃回数と追加効果"},
+			{Path: "/system/battle/ability-execution/target-selection", Title: "選択"},
+			{Path: "/system/battle/enemy-ai", Title: "敵AI"},
+			{Path: "/system/battle/enemy-ai/activation-conditions", Title: "発動条件"},
+			{Path: "/system/battle/enemy-gimmicks", Title: "敵ギミック"},
+			{Path: "/system/battle/enemy-gimmicks/hp-threshold-stop", Title: "HPストッパー"},
+			{Path: "/system/battle/status-effects", Title: "状態効果"},
+			{Path: "/system/battle/status-effects/stat-reduction", Title: "ステータスダウン"},
+			{Path: "/system/battle/status-effects/traps", Title: "トラップ"},
+			{Path: "/system/battle/status-effects/individual-effects", Title: "個別効果"},
+			{Path: "/system/battle/status-effects/mutual-exclusion", Title: "相互排他"},
+			{Path: "/system/battle/ex-charge", Title: "EXチャージ"},
+			{Path: "/system/battle/character-status-display", Title: "キャラクター状態表示"},
+			{Path: "/system/battle/turn-progression", Title: "ターン進行"},
+			{Path: "/system/battle/buff-and-debuff-status", Title: "バフ・デバフ確認"},
+			{Path: "/system/battle/pause", Title: "ポーズ"},
+			{Path: "/system/battle/battle-menu-and-input", Title: "戦闘メニュー・入力"},
+			{Path: "/system/battle/battle-end-and-results", Title: "戦闘終了・結果"},
+			{Path: "/system/battle/battle-start", Title: "戦闘開始"},
+			{Path: "/system/battle/special-parameters", Title: "特殊パラメータ"},
+			{Path: "/system/edit", Title: "Edit"},
+			{Path: "/system/edit/mission-selection", Title: "ミッション選択"},
+			{Path: "/system/edit/party-formation", Title: "編成"},
+			{Path: "/system/scene-transition-and-di", Title: "シーン遷移・DI"},
+			{Path: "/system/master-data", Title: "マスターデータ"},
 
-func Seed(db *gorm.DB) error {
-	// CSVファイルを開く
-	file, err := os.Open("db/routes.csv")
-	if err != nil {
-		return err
-	}
-	defer file.Close()
+			{Path: "/gamedata", Title: "gamedata"},
+			{Path: "/gamedata/allies", Title: "味方"},
+			{Path: "/gamedata/allies/samurai", Title: "サムライ"},
+			{Path: "/gamedata/allies/samurai/abilities", Title: "アビリティ"},
+			{Path: "/gamedata/allies/samurai/abilities/yoroi-zan", Title: "懑依斬"},
+			{Path: "/gamedata/allies/samurai/abilities/yoroi-zan-nuregarasu", Title: "懑依斬（濡鳥）"},
+			{Path: "/gamedata/allies/samurai/abilities/yoroi-zan-seiryu", Title: "懑依斬（青龍）"},
+			{Path: "/gamedata/allies/samurai/abilities/suijin", Title: "水刃"},
+			{Path: "/gamedata/allies/samurai/abilities/shippu-giri", Title: "疾風斬り"},
+			{Path: "/gamedata/allies/samurai/buffs-and-debuffs", Title: "バフ・デバフ"},
+			{Path: "/gamedata/allies/samurai/buffs-and-debuffs/mikazuki-no-kabuto", Title: "三日月の兠"},
+			{Path: "/gamedata/allies/samurai/buffs-and-debuffs/nuregarasu-no-kago", Title: "濡烏の加護"},
+			{Path: "/gamedata/allies/samurai/buffs-and-debuffs/nuregarasu-no-onnen", Title: "濡鳥の怨念"},
+			{Path: "/gamedata/allies/samurai/buffs-and-debuffs/seiryu-no-kago", Title: "青龍の加護"},
+			{Path: "/gamedata/allies/samurai/buffs-and-debuffs/seiryu-no-iatsu", Title: "青龍の威圧"},
 
-	// CSVリーダーを作成
-	reader := csv.NewReader(file)
-	reader.Read()                    //CSVの1行目のヘッダーをスキップ
-	records, err := reader.ReadAll() // ２行目以降の行を読み込む
-	if err != nil {
-		return err
-	}
+			{Path: "/gamedata/allies/voltager", Title: "ボルテージャー"},
+			{Path: "/gamedata/allies/voltager/abilities", Title: "アビリティ"},
+			{Path: "/gamedata/allies/voltager/abilities/gravity", Title: "グラビティ"},
+			{Path: "/gamedata/allies/voltager/abilities/usugiri-kahen", Title: "薄ぎ払い（可変）"},
+			{Path: "/gamedata/allies/voltager/abilities/renzoku-giri-kahen", Title: "連続切り（可変）"},
+			{Path: "/gamedata/allies/voltager/buffs-and-debuffs", Title: "バフ・デバフ"},
+			{Path: "/gamedata/allies/voltager/buffs-and-debuffs/adrenaline", Title: "アドレナリン"},
+			{Path: "/gamedata/allies/voltager/buffs-and-debuffs/acceleration", Title: "加速"},
+			{Path: "/gamedata/allies/voltager/special-parameters", Title: "特殊パラメータ"},
+			{Path: "/gamedata/allies/voltager/special-parameters/voltage", Title: "ボルテージ"},
 
-	for _, record := range records {
-		name := record[0]
-		url := record[1]
+			{Path: "/gamedata/allies/white-mage", Title: "白魔導士"},
+			{Path: "/gamedata/allies/white-mage/abilities", Title: "アビリティ"},
+			{Path: "/gamedata/allies/white-mage/abilities/white-laser", Title: "ホワイトレーザー"},
+			{Path: "/gamedata/allies/white-mage/abilities/healing-wind", Title: "癒しの風"},
+			{Path: "/gamedata/allies/white-mage/abilities/holy-prayer", Title: "聖なる祈り"},
+			{Path: "/gamedata/allies/white-mage/buffs-and-debuffs", Title: "バフ・デバフ"},
+			{Path: "/gamedata/allies/white-mage/buffs-and-debuffs/holy-protection", Title: "聖なる護り"},
+			{Path: "/gamedata/allies/white-mage/buffs-and-debuffs/wind-blessing", Title: "風の恵み"},
 
-		parentURL := path.Dir(url)
-		if parentURL == "/" || parentURL == "." {
-			parentURL = ""
+			{Path: "/gamedata/allies/thief", Title: "盗賊"},
+			{Path: "/gamedata/allies/thief/abilities", Title: "アビリティ"},
+			{Path: "/gamedata/allies/thief/abilities/aqua-bullet", Title: "アクアバレット"},
+			{Path: "/gamedata/allies/thief/abilities/steal-shot", Title: "スティールショット"},
+			{Path: "/gamedata/allies/thief/abilities/mirage-swap", Title: "ミラージュスワップ"},
+			{Path: "/gamedata/allies/thief/buffs-and-debuffs", Title: "バフ・デバフ"},
+			{Path: "/gamedata/allies/thief/buffs-and-debuffs/natural-gun-user", Title: "天性の銃使い"},
+
+			{Path: "/gamedata/allies/knight", Title: "騎士"},
+			{Path: "/gamedata/allies/knight/abilities", Title: "アビリティ"},
+			{Path: "/gamedata/allies/knight/abilities/cyclone", Title: "サイクロン"},
+			{Path: "/gamedata/allies/knight/abilities/helmet-break", Title: "兠割り"},
+			{Path: "/gamedata/allies/knight/abilities/counterattack", Title: "反撃"},
+			{Path: "/gamedata/allies/knight/abilities/spinning-slash", Title: "回転斬り"},
+			{Path: "/gamedata/allies/knight/buffs-and-debuffs", Title: "バフ・デバフ"},
+			{Path: "/gamedata/allies/knight/buffs-and-debuffs/protect", Title: "かばう"},
+			{Path: "/gamedata/allies/knight/buffs-and-debuffs/counterattack-stance", Title: "反撃の構え"},
+			{Path: "/gamedata/allies/knight/buffs-and-debuffs/defense-down", Title: "守備力ダウン"},
+			{Path: "/gamedata/allies/knight/buffs-and-debuffs/fighting-spirit", Title: "気合"},
+
+			{Path: "/gamedata/allies/mage", Title: "魔術師"},
+			{Path: "/gamedata/allies/mage/abilities", Title: "アビリティ"},
+			{Path: "/gamedata/allies/mage/abilities/earthquake", Title: "アースクエイク"},
+			{Path: "/gamedata/allies/mage/abilities/thunder-claymore", Title: "サンダークレイモア"},
+			{Path: "/gamedata/allies/mage/abilities/meteor", Title: "メテオ"},
+			{Path: "/gamedata/allies/mage/buffs-and-debuffs", Title: "バフ・デバフ"},
+			{Path: "/gamedata/allies/mage/buffs-and-debuffs/earth-magic", Title: "大地の魔力"},
+			{Path: "/gamedata/allies/mage/buffs-and-debuffs/defense-down", Title: "守備力ダウン"},
+			{Path: "/gamedata/allies/mage/buffs-and-debuffs/speed-down", Title: "素早さダウン"},
+			{Path: "/gamedata/allies/mage/buffs-and-debuffs/absolute-great-mage", Title: "絶対の大魔導士"},
+			{Path: "/gamedata/allies/mage/buffs-and-debuffs/trap-comet", Title: "（トラップ）コメット"},
+			{Path: "/gamedata/allies/mage/buffs-and-debuffs/trap-thunder-claymore", Title: "（トラップ）サンダークレイモア"},
+
+			{Path: "/gamedata/enemies", Title: "敵"},
+			{Path: "/gamedata/enemies/tamasai2026", Title: "Tamasai2026"},
+			{Path: "/gamedata/enemies/tamasai2026/normal", Title: "Normal"},
+			{Path: "/gamedata/enemies/tamasai2026/normal/tryon", Title: "トライオン"},
+			{Path: "/gamedata/enemies/tamasai2026/normal/tryon/abilities", Title: "アビリティ"},
+			{Path: "/gamedata/enemies/tamasai2026/normal/tryon/abilities/rampage", Title: "あばれる"},
+			{Path: "/gamedata/enemies/tamasai2026/normal/tryon/abilities/bite", Title: "かみつく"},
+			{Path: "/gamedata/enemies/tamasai2026/normal/tryon/abilities/pounce", Title: "とびつく"},
+			{Path: "/gamedata/enemies/tamasai2026/normal/tryon/abilities/breath", Title: "ブレス"},
+			{Path: "/gamedata/enemies/tamasai2026/normal/tryon/buffs-and-debuffs", Title: "バフ・デバフ"},
+			{Path: "/gamedata/enemies/tamasai2026/normal/tryon/buffs-and-debuffs/defense-down", Title: "守備力ダウン"},
+
+			{Path: "/gamedata/enemies/tamasai2026/normal/moriko", Title: "モリコー"},
+			{Path: "/gamedata/enemies/tamasai2026/normal/moriko/abilities", Title: "アビリティ"},
+			{Path: "/gamedata/enemies/tamasai2026/normal/moriko/abilities/gnaw", Title: "かじる"},
+			{Path: "/gamedata/enemies/tamasai2026/normal/moriko/abilities/flame", Title: "ほのお"},
+			{Path: "/gamedata/enemies/tamasai2026/normal/moriko/abilities/oil", Title: "オイル"},
+			{Path: "/gamedata/enemies/tamasai2026/normal/moriko/abilities/ultrasonic", Title: "超音波"},
+			{Path: "/gamedata/enemies/tamasai2026/normal/moriko/buffs-and-debuffs", Title: "バフ・デバフ"},
+			{Path: "/gamedata/enemies/tamasai2026/normal/moriko/buffs-and-debuffs/fire-resistance-down", Title: "火耐性ダウン"},
+
+			{Path: "/juge", Title: "juge"},
+			{Path: "/juge/enemy-ai", Title: "敵AI"},
+			{Path: "/juge/enemy-gimmicks", Title: "敵ギミック"},
+			{Path: "/juge/enemy-gimmicks/hp-threshold-stop", Title: "HPストッパー"},
+			{Path: "/juge/status-effects", Title: "状態効果"},
+			{Path: "/juge/status-effects/traps", Title: "トラップ"},
+			{Path: "/juge/status-effects/individual-effects", Title: "個別効果"},
+			{Path: "/juge/ex-charge", Title: "EXチャージ"},
+			{Path: "/juge/ability-execution", Title: "アビリティ実行"},
+			{Path: "/juge/character-status-display", Title: "キャラクター状態表示"},
+			{Path: "/juge/scene-transition-and-di", Title: "シーン遷移・DI"},
+			{Path: "/juge/turn-progression", Title: "ターン進行"},
+			{Path: "/juge/buff-and-debuff-status", Title: "バフ・デバフ確認"},
+			{Path: "/juge/pause", Title: "ポーズ"},
+			{Path: "/juge/master-data", Title: "マスターデータ"},
+			{Path: "/juge/battle-menu-and-input", Title: "戦闘メニュー・入力"},
+			{Path: "/juge/battle-end-and-results", Title: "戦闘終了・結果"},
+			{Path: "/juge/battle-start", Title: "戦闘開始"},
+			{Path: "/juge/cross-cutting", Title: "横断"},
+			{Path: "/juge/special-parameters", Title: "特殊パラメータ"},
+			{Path: "/juge/party-formation-and-mission-selection", Title: "編成・ミッション選択"},
 		}
-
-		route := Route{
-			Name:      name,
-			URL:       url,
-			ParentURL: parentURL,
-		}
-
-		// データベースへ保存
-		err := db.Where(Route{URL: route.URL}).Assign(route).FirstOrCreate(&route).Error
-		if err != nil {
-			return err
-		}
 	}
-	return nil
+
+	return ans
 }
