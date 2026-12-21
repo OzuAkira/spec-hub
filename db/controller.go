@@ -1,7 +1,7 @@
 package db
 
 import (
-	"path/filepath"
+	"path"
 )
 
 func GetSibebarElement(key SeedKey) []SidebarElement {
@@ -18,20 +18,17 @@ func getDissidiaSidebarElement() []SidebarElement {
 
 		this := routeConfig
 
-		var parentPath string
 		var parent RouteConfig
-		if this.Path == "/system" || this.Path == "/gamedata" || this.Path == "/juge" {
-			parentPath = "/dissidia"
-		} else {
-			parentPath = filepath.Dir(this.Path)
-		}
-		err := RouteDB.Where("Path = ?", parentPath).First(&parent).Error
-		if err != nil {
-			panic("ParentPathの検索に失敗")
+		parentPath := path.Dir(this.Path)
+		if parentPath == "/" {
+			// 最上位（/system, /gamedata, /juge）の親はDBにない
+			parent = RouteConfig{Path: "/", Title: "dissidia"}
+		} else if err := RouteDB.Where("Path = ?", parentPath).First(&parent).Error; err != nil {
+			panic("ParentPathの検索に失敗 ParentPath: " + parentPath + " err: " + err.Error())
 		}
 
 		var childs []RouteConfig
-		err = RouteDB.Where("Path LIKE ? AND Path NOT LIKE ?", this.Path+"/%", this.Path+"/%/%").Find(&childs).Error
+		err := RouteDB.Where("Path LIKE ? AND Path NOT LIKE ?", this.Path+"/%", this.Path+"/%/%").Find(&childs).Error
 		if err != nil {
 			panic("Childsの検索に失敗")
 		}
