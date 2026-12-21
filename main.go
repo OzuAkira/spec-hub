@@ -4,9 +4,13 @@ import (
 	"net/http"
 
 	"github.com/gin-gonic/gin"
+
+	"spec_hub/db"
+	"spec_hub/routes"
 )
 
 func main() {
+
 	r := gin.Default()
 
 	// ★ 重要: 静的ファイル配信の設定
@@ -15,13 +19,15 @@ func main() {
 	r.Static("/static", "./static")
 
 	// HTMLテンプレートの読み込み
-	r.LoadHTMLFiles("templates/base.html", "templates/index.html")
+	r.LoadHTMLGlob("templates/*.html")
 
 	r.GET("/", func(c *gin.Context) {
 		c.HTML(http.StatusOK, "index.html", gin.H{
 			"Title": "トップページ",
 		})
 	})
+	db.SetupSidebarDB()
+	routes.SetupRouterDissidia(r)
 
 	r.Run(":8080")
 }

@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="ja">
+    <head>
+        <meta charset="UTF-8">
+        <title>{{ .Title }}</title>
+        {{ template "sidebarStatics"}}
+    </head>
+
+    <body>
+        {{ template "sidebarComponent" . }}
+
+        <main>
+            <h1>topへようこそ！</h1>
+            <p>ここはトップページの固有コンテンツです。</p>
+        </main>
+    </body>
+</html>
