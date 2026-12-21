@@ -31,7 +31,7 @@ func getDissidiaSidebarElement() []SidebarElement {
 		}
 
 		var childs []RouteConfig
-		err = RouteDB.Where("Path LIKE ?", this.Path).Find(&childs).Error
+		err = RouteDB.Where("Path LIKE ? AND Path NOT LIKE ?", this.Path+"/%", this.Path+"/%/%").Find(&childs).Error
 		if err != nil {
 			panic("Childsの検索に失敗")
 		}

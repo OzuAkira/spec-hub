@@ -3,6 +3,7 @@ package db
 import (
 	"github.com/glebarez/sqlite"
 	"gorm.io/gorm"
+	"gorm.io/gorm/clause"
 )
 
 var RouteDB gorm.DB
@@ -19,7 +20,10 @@ func SetupSidebarDB() {
 
 	RouteDB.AutoMigrate(&RouteConfig{})
 
-	result := RouteDB.Create(GetRouteConfigs(Dissidia))
+	result := RouteDB.Clauses(clause.OnConflict{
+		Columns:   []clause.Column{{Name: "path"}},             // どの列でOnConflictで重複を見るか
+		DoUpdates: clause.AssignmentColumns([]string{"title"}), // OnConflictがTrueだったら何を更新するか
+	}).Create(GetRouteConfigs(Dissidia))
 
 	if result.Error != nil {
 		panic("Createに失敗しました")

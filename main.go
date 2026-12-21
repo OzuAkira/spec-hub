@@ -5,6 +5,7 @@ import (
 
 	"github.com/gin-gonic/gin"
 
+	"spec_hub/db"
 	"spec_hub/routes"
 )
 
@@ -25,7 +26,7 @@ func main() {
 			"Title": "トップページ",
 		})
 	})
-
+	db.SetupSidebarDB()
 	routes.SetupRouterDissidia(r)
 
 	r.Run(":8080")

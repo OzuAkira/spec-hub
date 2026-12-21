@@ -6,7 +6,7 @@ import (
 
 type RouteConfig struct {
 	gorm.Model
-	Path  string
+	Path  string `gorm:"uniqueIndex"`
 	Title string
 }
 

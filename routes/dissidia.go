@@ -13,15 +13,18 @@ func SetupRouterDissidia(r *gin.Engine) {
 	if err != nil {
 		return
 	}
+	dissidia := r.Group("/dissidia")
+	{
+		for _, routeConfig := range routeConfigs {
+			rcfg := routeConfig
 
-	for _, routeConfig := range routeConfigs {
-		rcfg := routeConfig
-
-		r.GET(rcfg.Path, func(c *gin.Context) {
-			c.HTML(http.StatusOK, "page.html", gin.H{
-				"Title":     rcfg.Title,
-				"MenuItems": db.GetSibebarElement(db.Dissidia),
+			dissidia.GET(rcfg.Path, func(c *gin.Context) {
+				c.HTML(http.StatusOK, "page.html", gin.H{
+					"Title":     rcfg.Title,
+					"MenuItems": db.GetSibebarElement(db.Dissidia),
+				})
 			})
-		})
+		}
 	}
+
 }
