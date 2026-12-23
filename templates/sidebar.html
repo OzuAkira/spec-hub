@@ -5,7 +5,20 @@
         <h2>メニュー</h2>
         <ul>
             {{ range .MenuItems }}
-            <li><a href="/dissidia{{ .This.Path }}" style="color: white;">{{ .This.Title }}</a></li>
+            <li>
+                {{ if .This.Clilds}}
+                <details>
+                    <summary style="color: white;"> <a href="/dissidia{{ .This.Path }}" style="color: white;">{{ .This.Title }}</a> </summary>
+                    <ul>
+                        {{ range .This.Childs }}
+                            <li><a href="/dissidia{{ .Path }}" style="color: white">{{ .Title }}</a></li>
+                        {{ end }}
+                    </ul>
+                </details>
+                {{ eles }}
+
+                {{ end }}
+            </li>
             {{ end }}
         </ul>
     </div>
@@ -15,4 +28,9 @@
 {{ define "sidebarStatics"}}
 <link rel="stylesheet" href="/static/css/sidebar.css">
 <script src="/static/js/sidebar.js"></script>
+{{ end }}
+
+{{ define "isParentItem"}}
+    
+        
 {{ end }}
