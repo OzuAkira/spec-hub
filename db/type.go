@@ -17,9 +17,8 @@ const (
 )
 
 type SidebarElement struct {
-	gorm.Model
 	This    RouteConfig
 	Project SeedKey
 	Parent  RouteConfig
-	Childs  []RouteConfig
+	Childs  []SidebarElement
 }
