@@ -3,7 +3,9 @@ body { display: flex; height: 100vh; font-family: sans-serif; }
 
 /* サイドバー */
 #sidebar {
-    width: 250px;
+    width: max-content;   /* 一番長い行に合わせて広がる */
+    min-width: 250px;     /* 浅い階層だけのときはこれまで通り 250px */
+    max-width: 50vw;      /* 広がりすぎ防止：画面幅の半分まで */
     height: 100vh;
     flex-shrink: 0;
     overflow-x: hidden;
@@ -26,12 +28,24 @@ body { display: flex; height: 100vh; font-family: sans-serif; }
 #sidebar #sidebar-content ul {
     list-style: none;
 }
+#sidebar #sidebar-content ul ul {
+    padding-left: 1em;
+}
+#sidebar details > a {
+    display: block;
+    padding-left: 1em;
+}
+#sidebar #sidebar-content a,
+#sidebar #sidebar-content summary {
+    white-space: nowrap;
+}
 
 #sidebar.closed {
     width: 50px;
     background-color: #333;
     padding: 20px 5px;
     align-items: center;
+    min-width: 50px;
 }
 #sidebar.closed #sidebar-content {
     display: none;

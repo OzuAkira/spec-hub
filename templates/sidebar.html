@@ -1,15 +1,28 @@
 {{ define "sidebarComponent" }}
 <aside id="sidebar">
     <button class="toggle-btn" onclick="toggleSidebar()">☰</button>
-    <div id="sidebar-content">    
+    <div id="sidebar-content">
         <h2>メニュー</h2>
-        <ul>
-            {{ range .MenuItems }}
-            <li><a href="/dissidia{{ .This.Path }}" style="color: white;">{{ .This.Title }}</a></li>
-            {{ end }}
-        </ul>
+        {{ template "sidebarItems" .MenuItems }}
     </div>
 </aside>
+{{ end }}
+
+{{ define "sidebarItems" }}
+<ul>
+    {{ range . }}
+    <li>
+        {{ if .Childs }}
+        <details>
+            <summary style="color: white;"><a href="/dissidia{{ .This.Path }}" style="color: white;">{{ .This.Title }}</a></summary>
+            {{ template "sidebarItems" .Childs }}
+        </details>
+        {{ else }}
+        <a href="/dissidia{{ .This.Path }}" style="color: white;">{{ .This.Title }}</a>
+        {{ end }}
+    </li>
+    {{ end }}
+</ul>
 {{ end }}
 
 {{ define "sidebarStatics"}}
