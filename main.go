@@ -26,7 +26,7 @@ func main() {
 			"Title": "トップページ",
 		})
 	})
-	db.SetupSidebarDB()
+	db.Setup()
 	routes.SetupRouterDissidia(r)
 
 	r.Run(":8080")

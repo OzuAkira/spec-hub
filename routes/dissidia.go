@@ -9,7 +9,7 @@ import (
 
 func SetupRouterDissidia(r *gin.Engine) {
 	var routeConfigs []db.RouteConfig
-	err := db.RouteDB.Find(&routeConfigs).Error
+	err := db.MainDB.Find(&routeConfigs).Error
 	if err != nil {
 		return
 	}
